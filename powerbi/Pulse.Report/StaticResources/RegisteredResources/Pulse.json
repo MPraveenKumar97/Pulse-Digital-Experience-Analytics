@@ -1,0 +1,17 @@
+{
+  "name": "Pulse",
+  "dataColors": [
+    "#00796F",
+    "#4667AF",
+    "#C35638",
+    "#9064A4",
+    "#B47A13",
+    "#344F58"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#103638",
+  "tableAccent": "#00796F",
+  "good": "#00796F",
+  "neutral": "#A16700",
+  "bad": "#B33E29"
+}

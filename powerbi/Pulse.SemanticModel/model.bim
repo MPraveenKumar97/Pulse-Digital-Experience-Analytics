@@ -79,6 +79,16 @@
             "name": "Correct picks",
             "expression": "SUM(benchmark[hits])",
             "formatString": "#,0"
+          },
+          {
+            "name": "Reviewed picks",
+            "expression": "SUM(benchmark[evaluated])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Missed outcomes",
+            "expression": "SUM(benchmark[available_poor]) - SUM(benchmark[hits])",
+            "formatString": "#,0"
           }
         ],
         "partitions": [
@@ -178,6 +188,26 @@
             "name": "Layout misses",
             "expression": "SUM(trends[layout])",
             "formatString": "#,0"
+          },
+          {
+            "name": "Pages tested",
+            "expression": "VAR LastDateKey = MAXX(ALL(trends[ending]), trends[ending]) RETURN CALCULATE(SUM(trends[pages]), trends[ending] = LastDateKey)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Meeting all targets",
+            "expression": "VAR LastDateKey = MAXX(ALL(trends[ending]), trends[ending]) RETURN CALCULATE(SUM(trends[passed]), trends[ending] = LastDateKey)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Poor experience",
+            "expression": "VAR LastDateKey = MAXX(ALL(trends[ending]), trends[ending]) RETURN CALCULATE(SUM(trends[severe]), trends[ending] = LastDateKey)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Slow responses",
+            "expression": "VAR LastDateKey = MAXX(ALL(trends[ending]), trends[ending]) RETURN CALCULATE(SUM(trends[response]), trends[ending] = LastDateKey)",
+            "formatString": "#,0"
           }
         ],
         "partitions": [
@@ -219,7 +249,8 @@
             "name": "position",
             "dataType": "int64",
             "sourceColumn": "position",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0"
           },
           {
             "name": "site",
@@ -237,31 +268,36 @@
             "name": "lcp",
             "dataType": "double",
             "sourceColumn": "lcp",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0"
           },
           {
             "name": "inp",
             "dataType": "double",
             "sourceColumn": "inp",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0"
           },
           {
             "name": "cls",
             "dataType": "double",
             "sourceColumn": "cls",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "0.000"
           },
           {
             "name": "previous",
             "dataType": "double",
             "sourceColumn": "previous",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "0.000"
           },
           {
             "name": "severity",
             "dataType": "double",
             "sourceColumn": "severity",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "0.000"
           },
           {
             "name": "score",
@@ -270,7 +306,37 @@
             "summarizeBy": "none"
           }
         ],
-        "measures": [],
+        "measures": [
+          {
+            "name": "Review slots",
+            "expression": "COUNTROWS('queue')",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Distinct pages",
+            "expression": "DISTINCTCOUNT('queue'[site])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Poor selections",
+            "expression": "COUNTROWS(FILTER('queue', 'queue'[lcp]>4000 || 'queue'[inp]>500 || 'queue'[cls]>0.25)) + 0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Worse than prior",
+            "expression": "COUNTROWS(FILTER('queue', 'queue'[severity] > 'queue'[previous])) + 0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Highest severity",
+            "expression": "MAX('queue'[severity])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Severity colour",
+            "expression": "SWITCH(TRUE(), MAX('queue'[severity]) > 1, \"#FAD9CD\", MAX('queue'[severity]) >= 0.85, \"#FFF0C8\", \"#D9F3E6\")"
+          }
+        ],
         "partitions": [
           {
             "name": "queue",
@@ -322,19 +388,22 @@
             "name": "lcp",
             "dataType": "double",
             "sourceColumn": "lcp",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0"
           },
           {
             "name": "runs",
             "dataType": "int64",
             "sourceColumn": "runs",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0"
           },
           {
             "name": "lab_lcp",
             "dataType": "double",
             "sourceColumn": "lab_lcp",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0"
           },
           {
             "name": "result",
@@ -348,6 +417,29 @@
             "name": "Matched pairs",
             "expression": "COUNTROWS(diagnostics)",
             "formatString": "#,0"
+          },
+          {
+            "name": "Lab above 4s",
+            "expression": "COUNTROWS(FILTER(diagnostics, diagnostics[lab_lcp] > 4000)) + 0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Field above 4s",
+            "expression": "COUNTROWS(FILTER(diagnostics, diagnostics[lcp] > 4000)) + 0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Lab alone",
+            "expression": "COUNTROWS(FILTER(diagnostics, diagnostics[result] = \"Lab only\")) + 0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Lab colour",
+            "expression": "IF(MAX(diagnostics[lab_lcp]) > 4000, \"#FAD9CD\", \"#D9F3E6\")"
+          },
+          {
+            "name": "Field colour",
+            "expression": "IF(MAX(diagnostics[lcp]) > 4000, \"#FAD9CD\", \"#D9F3E6\")"
           }
         ],
         "partitions": [

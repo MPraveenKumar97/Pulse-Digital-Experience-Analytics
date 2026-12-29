@@ -35,4 +35,5 @@ def read():
 if __name__=='__main__':
     df=pd.DataFrame(read(),columns='id site stamp device scope metric reading'.split())
     assert len(df)==414270
+    (ROOT/'data').mkdir(parents=True, exist_ok=True)
     df.to_parquet(ROOT/'data/measurements.parquet',compression='zstd',index=False)

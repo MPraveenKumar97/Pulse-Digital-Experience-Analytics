@@ -1,0 +1,178 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "cd13488e66e08a8f32dd",
+  "position": {
+    "x": 20,
+    "y": 160,
+    "z": 3000,
+    "width": 1230,
+    "height": 530,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "queue"
+                    }
+                  },
+                  "Property": "position"
+                }
+              },
+              "queryRef": "queue.position",
+              "nativeQueryRef": "position"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "queue"
+                    }
+                  },
+                  "Property": "device"
+                }
+              },
+              "queryRef": "queue.device",
+              "nativeQueryRef": "device"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "queue"
+                    }
+                  },
+                  "Property": "rule"
+                }
+              },
+              "queryRef": "queue.rule",
+              "nativeQueryRef": "rule"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "queue"
+                    }
+                  },
+                  "Property": "site"
+                }
+              },
+              "queryRef": "queue.site",
+              "nativeQueryRef": "site"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "queue"
+                    }
+                  },
+                  "Property": "driver"
+                }
+              },
+              "queryRef": "queue.driver",
+              "nativeQueryRef": "driver"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "queue"
+                    }
+                  },
+                  "Property": "lcp"
+                }
+              },
+              "queryRef": "queue.lcp",
+              "nativeQueryRef": "lcp"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "queue"
+                    }
+                  },
+                  "Property": "inp"
+                }
+              },
+              "queryRef": "queue.inp",
+              "nativeQueryRef": "inp"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "queue"
+                    }
+                  },
+                  "Property": "cls"
+                }
+              },
+              "queryRef": "queue.cls",
+              "nativeQueryRef": "cls"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "queue"
+                    }
+                  },
+                  "Property": "severity"
+                }
+              },
+              "queryRef": "queue.severity",
+              "nativeQueryRef": "severity"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'19 December 2026   /   Choose one rule and device, then sort by position'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

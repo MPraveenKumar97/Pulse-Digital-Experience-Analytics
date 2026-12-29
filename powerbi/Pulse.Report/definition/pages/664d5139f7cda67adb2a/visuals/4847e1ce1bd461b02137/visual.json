@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "4847e1ce1bd461b02137",
+  "position": {
+    "x": 650,
+    "y": 170,
+    "z": 3000,
+    "width": 600,
+    "height": 515,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "trends"
+                    }
+                  },
+                  "Property": "ending"
+                }
+              },
+              "queryRef": "trends.ending",
+              "nativeQueryRef": "ending"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "trends"
+                    }
+                  },
+                  "Property": "Loading misses"
+                }
+              },
+              "queryRef": "trends.Loading misses",
+              "nativeQueryRef": "Loading misses"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "trends"
+                    }
+                  },
+                  "Property": "Response misses"
+                }
+              },
+              "queryRef": "trends.Response misses",
+              "nativeQueryRef": "Response misses"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "trends"
+                    }
+                  },
+                  "Property": "Layout misses"
+                }
+              },
+              "queryRef": "trends.Layout misses",
+              "nativeQueryRef": "Layout misses"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "trends"
+                  }
+                },
+                "Property": "ending"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pages outside good by metric'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

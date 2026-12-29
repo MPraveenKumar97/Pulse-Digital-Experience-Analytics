@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Pulse | Praveen Kumar Modalavalasa</title><style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{background:#dee8e2;color:#143434;margin:0;font:15px/1.48 Arial}section{position:relative;background:white;margin:auto;width:210mm;height:297mm;padding:16mm 17mm;break-after:page}header,footer{display:flex;justify-content:space-between;color:#076d64;font-size:12px;letter-spacing:1.5px;font-weight:bold;border-bottom:1px solid #a6c7bd;padding-bottom:12px}footer{position:absolute;bottom:12mm;left:17mm;right:17mm;border-top:1px solid #a6c7bd;border-bottom:0;padding:12px 0 0;letter-spacing:0}h1{font-size:35px;line-height:1.12;letter-spacing:-1px;margin:25px 0 16px}h2{font-size:20px;margin:24px 0 8px}p{margin:10px 0}img{width:100%;border:1px solid #dce7df}figure{margin:18px 0 0}figcaption{font-size:12px;color:#486360}table{border-collapse:collapse;text-align:right;width:100%;font-size:14px}td,th{border-bottom:1px solid #d3dfda;padding:10px 6px}td:first-child,th:first-child{text-align:left}th{background:#123c39;color:white}aside{padding:16px;background:#e8f3e7;border-left:4px solid #02766e;margin:19px 0}a{color:#007669}section:last-child{break-after:auto}
+section:nth-of-type(2){font-size:14px;line-height:1.4}section:nth-of-type(2) td{padding:8px 5px}</style>
+<section><header>PULSE <span>DIGITAL EXPERIENCE REVIEW &nbsp; / &nbsp; 2026</span></header>
+<h1>Ten reviews, 112 homepages.<br>Where would you start?</h1>
+<p>In solutions consulting, I often had to decide which technical issue needed another look. For this project I gave a hypothetical support team ten review slots every four weeks. I wanted to know what they would miss if they always started with the slowest pages.</p>
+<p>I tested five ways of picking pages using public Chrome field data for UK universities. In nine rounds, the slowest-loading mobile pages accounted for <b>51 successful picks out of 90</b>. Checking loading, responsiveness and layout together raised that to <b>79</b>.</p>
+<figure><img src="overview.png"><figcaption>Mobile replay. Each pick was checked against the following 28 days. The same page can appear again.</figcaption></figure>
+<aside><b>The catch</b> &nbsp; Only 18 different pages filled those 90 slots. The list is useful for following up on ongoing problems. It missed 16 of 17 transitions into poor performance.</aside>
+<footer>Praveen Kumar Modalavalasa<span>01 / 03</span></footer></section>
+<section><header>PULSE <span>HOW THE TEST WORKED</span></header>
+<h1>What counted as a useful pick?</h1>
+<p>I used the 75th percentile of each metric for each page and device. A pick counted as a hit if any metric was poor in the next window. A page can miss a good threshold without being poor.</p>
+<table><tr><th>What the visitor experiences</th><th>Good</th><th>Poor</th></tr><tr><td>Largest visible content appears (LCP)</td><td>≤ 2,500 ms</td><td>&gt; 4,000 ms</td></tr><tr><td>Page responds to input (INP)</td><td>≤ 200 ms</td><td>&gt; 500 ms</td></tr><tr><td>Unexpected layout movement (CLS)</td><td>≤ 0.10</td><td>&gt; 0.25</td></tr></table>
+<h2>How I made the comparison fair</h2>
+<p>Weekly CrUX snapshots share 21 days with the preceding week. I sampled every fourth week, so consecutive periods shared no days. I kept pages with all three metrics in the current and previous two periods. I ranked them before joining the next period.</p>
+<p>For severity, I divided each measurement by its poor threshold and took the largest ratio. For example, 3,620 ms, 213 ms and 0.40 give ratios of 0.905, 0.426 and 1.60. Layout shift puts this page on the list even though loading is under four seconds.</p>
+<h2>Nine rounds of ten mobile reviews</h2>
+<table><tr><th>Ranking rule</th><th>Hits / 90</th><th>Distinct pages</th><th>New cases / 17</th></tr>
+<tr><td>Current severity</td><td>79</td><td>18</td><td>1</td></tr><tr><td>Three-period mean severity</td><td>74</td><td>17</td><td>5</td></tr><tr><td>Eight severe + two watch slots</td><td>62</td><td>30</td><td>0</td></tr><tr><td>Slowest load time</td><td>51</td><td>21</td><td>3</td></tr><tr><td>Largest rise in severity</td><td>37</td><td>50</td><td>2</td></tr></table>
+<p>The two watch slots went to currently non-poor pages with the biggest change in severity outside the first eight. This exploratory variation found no new cases. A new case means a transition from non-poor to poor, even if the page had a problem months earlier.</p>
+<aside>Among 1,000 eligible mobile page-periods, 99 were poor in the next period. Severity caught 79 of those 99 (79.8% coverage). Of the 90 picks it made, 79 were hits (87.8% hit rate). These answer different questions.</aside>
+<footer>Praveen Kumar Modalavalasa<span>02 / 03</span></footer></section>
+<section><header>PULSE <span>SUPPORT RECOMMENDATION</span></header>
+<h1>Would you escalate a slow lab test?</h1>
+<p>For the 28 days ending 19 December 2026, I matched 111 homepages with at least seven corrected mobile Lighthouse runs each. On 84 pages the median lab load time exceeded four seconds while the real-user p75 stayed at or below that threshold.</p>
+<figure><img src="comparison.png"><figcaption>Controlled tests and real visits reflect different conditions. Neither measurement establishes a root cause.</figcaption></figure>
+<h2>What I would do with the queue</h2>
+<p>Check existing cases first. For a flagged page, reproduce the specific symptom on the relevant device. Review recent releases and ask about affected tasks. Keep a separate watchlist for new problems and test it on later periods before relying on it.</p>
+<p style="font-size:13px">This is a retrospective replay. Publication delays, open cases, traffic volumes and business outcomes are unavailable. The source changed its lab setup in November. Only corrected runs enter the comparison. Repeated pages limit how broadly these results can be applied.</p>
+<p style="font-size:13px">Sources &nbsp; <a href="https://github.com/ibrouos/uni-website-rankings/tree/76cf3aaa61e65c774ed522f68d977ac92418f213">University Web Rankings snapshot</a> · <a href="https://developer.chrome.com/docs/crux/history-api">CrUX History</a> · <a href="https://web.dev/articles/defining-core-web-vitals-thresholds">Metric definitions</a></p>
+<footer>Praveen Kumar Modalavalasa<span>03 / 03</span></footer></section></html>

@@ -1,0 +1,11 @@
+device,rule,distinct_sites,new_hits,new_total
+desktop,Deterioration,50,2.0,9
+desktop,Mixed,23,1.0,9
+desktop,Persistent,15,0.0,9
+desktop,Severity,16,0.0,9
+desktop,Slowest,17,5.0,9
+mobile,Deterioration,50,2.0,17
+mobile,Mixed,30,0.0,17
+mobile,Persistent,17,5.0,17
+mobile,Severity,18,1.0,17
+mobile,Slowest,21,3.0,17

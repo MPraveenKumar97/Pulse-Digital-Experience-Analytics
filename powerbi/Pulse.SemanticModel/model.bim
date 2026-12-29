@@ -1,0 +1,375 @@
+{
+  "name": "Pulse",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "benchmark",
+        "columns": [
+          {
+            "name": "ending",
+            "dataType": "string",
+            "sourceColumn": "ending",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "device",
+            "dataType": "string",
+            "sourceColumn": "device",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rule",
+            "dataType": "string",
+            "sourceColumn": "rule",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "eligible",
+            "dataType": "int64",
+            "sourceColumn": "eligible",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "available_poor",
+            "dataType": "double",
+            "sourceColumn": "available_poor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "observed",
+            "dataType": "int64",
+            "sourceColumn": "observed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "selected",
+            "dataType": "int64",
+            "sourceColumn": "selected",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "evaluated",
+            "dataType": "int64",
+            "sourceColumn": "evaluated",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hits",
+            "dataType": "double",
+            "sourceColumn": "hits",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Hit rate",
+            "expression": "DIVIDE(SUM(benchmark[hits]), SUM(benchmark[evaluated]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Coverage",
+            "expression": "DIVIDE(SUM(benchmark[hits]), SUM(benchmark[available_poor]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Correct picks",
+            "expression": "SUM(benchmark[hits])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "benchmark",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Encoded = Text.Combine({\"H4sIAAAAAAACA5WXwW7bMBBE7/0WKSApWRbvvQYo0A8o5JhIiapWIClq+/eV3TrhyDvMGvCBgPdZntlZrh1Ox3h6Lo5hiU+hGF/7UIQ+PsfDeuiWLvbdevr2MgxjMRymMC7hWEyhD0/zeghL179259P3OE+fnHFNaerS2vXzph/z8FJ8DnMY4zB2cxxOhV3fsbsH8+9gzq/mwUjcY/y9fqpQ7+X6L2Gc4jSH0yxBrQx9Dcv65eY/EmINYfrhV5jEp9RI/BwOcTVRcMAqsMQALN+L5Vv9Nqf/P4Pybc7mK5GKZyp2pfH6/hOO9n8v1+f772Uo13+GaNp/IXj7HRmAFEv0Y/lOLN/K1zwC1bucy1L7HRF/fuXa32i4RH5Dkgz1W/0qCA1oSPsRSR3IKtFOfytiiulPy7XTnzK66QeCT/97wvbrjZFrfwVcJXOJ/IpIgfqt/opd5UChA0om9QARhwQPgAbTOkACUJF2psw98qUEVCQBbWmy+78mCQAu0V8T/VC/NaBmcoBCC5RM6kFWC02AV1DvBvicz3L/PbkzUgS0+5zHQvM92Ult6bx++gmnyD7Uq6cfKGX8kdFM/4Xg029o8520/Q3tvqPb35DpTxmUb3I+S8NvSCN96Rp9AGqZUwQA6tUBAEoZAGQ0AbgQ2v2/EzG6/1uxPL//vcjk9v9W/sc/AN7uGGtKd8cPACNzNAHkOcr9h1AuAAzh/a+QuPvfH2Af9x/K8/23RoR0AUBEEwBbOr7/3fWPg9vmH7mrATf1rVwPDmihxIEbxBPkzYEbokKCBMBdjXPbewOwRD+W78XyrXybk3/bfy2Rir/9Wn8BhKmp/ksSAAA=\"}),",
+                "    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.GZip),",
+                "    Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"ending\", type text}, {\"device\", type text}, {\"rule\", type text}, {\"eligible\", Int64.Type}, {\"available_poor\", type number}, {\"observed\", Int64.Type}, {\"selected\", Int64.Type}, {\"evaluated\", Int64.Type}, {\"hits\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "trends",
+        "columns": [
+          {
+            "name": "ending",
+            "dataType": "string",
+            "sourceColumn": "ending",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "device",
+            "dataType": "string",
+            "sourceColumn": "device",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pages",
+            "dataType": "int64",
+            "sourceColumn": "pages",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "passed",
+            "dataType": "int64",
+            "sourceColumn": "passed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "severe",
+            "dataType": "int64",
+            "sourceColumn": "severe",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "loading",
+            "dataType": "int64",
+            "sourceColumn": "loading",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "response",
+            "dataType": "int64",
+            "sourceColumn": "response",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "layout",
+            "dataType": "int64",
+            "sourceColumn": "layout",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Pass rate",
+            "expression": "DIVIDE(SUM(trends[passed]), SUM(trends[pages]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Poor rate",
+            "expression": "DIVIDE(SUM(trends[severe]), SUM(trends[pages]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Loading misses",
+            "expression": "SUM(trends[loading])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Response misses",
+            "expression": "SUM(trends[response])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Layout misses",
+            "expression": "SUM(trends[layout])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "trends",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Encoded = Text.Combine({\"H4sIAAAAAAACA2WT627CMAxG//MsjhQ798dhI0JojCLKkHj72aZrHSYqGiWHU/tz6ZfD6XKEQ3+cPjtc98c+8/c89wPM/dFvHc7TXpFbn6/TZeaN/XP6ue/IU3aeHEb+9fx1n66AiFACYAYi4I+30Pf0cTp3ZSjzDVKE3HixQOHdlIuaCgTWWciagpoyFL+ZouO9wcSPSWLimgbImgjQQwpQeBEXKDnfxu68moI1KWRM2LSmBCUBlgWSa6ypqqlxd9gsZE3MEGSvodYFKlz7aNLEQ7Imhd6645oqFNy6q86/5cSHAUKEuHWnkK2pCCMmWawQtX81RelOwrKQNSXgc860biU1RzYm0tFx2ijDWd8npVYTiYmPY4Xq18TRO4qDSsYhOfJT/0wvyJqq5kRQJdQFQkc4muJiqmtOL8iaipo81LS2h/xHaKMpyIR505gUsqbX7BCavKK7XwHY0SWyAwAA\"}),",
+                "    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.GZip),",
+                "    Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"ending\", type text}, {\"device\", type text}, {\"pages\", Int64.Type}, {\"passed\", Int64.Type}, {\"severe\", Int64.Type}, {\"loading\", Int64.Type}, {\"response\", Int64.Type}, {\"layout\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "queue",
+        "columns": [
+          {
+            "name": "device",
+            "dataType": "string",
+            "sourceColumn": "device",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rule",
+            "dataType": "string",
+            "sourceColumn": "rule",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position",
+            "dataType": "int64",
+            "sourceColumn": "position",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "site",
+            "dataType": "string",
+            "sourceColumn": "site",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "driver",
+            "dataType": "string",
+            "sourceColumn": "driver",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lcp",
+            "dataType": "double",
+            "sourceColumn": "lcp",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "inp",
+            "dataType": "double",
+            "sourceColumn": "inp",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cls",
+            "dataType": "double",
+            "sourceColumn": "cls",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "previous",
+            "dataType": "double",
+            "sourceColumn": "previous",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "severity",
+            "dataType": "double",
+            "sourceColumn": "severity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "score",
+            "dataType": "double",
+            "sourceColumn": "score",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "queue",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Encoded = Text.Combine({\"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\"}),",
+                "    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.GZip),",
+                "    Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"device\", type text}, {\"rule\", type text}, {\"position\", Int64.Type}, {\"site\", type text}, {\"driver\", type text}, {\"lcp\", type number}, {\"inp\", type number}, {\"cls\", type number}, {\"previous\", type number}, {\"severity\", type number}, {\"score\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "diagnostics",
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "string",
+            "sourceColumn": "id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "site",
+            "dataType": "string",
+            "sourceColumn": "site",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ending",
+            "dataType": "string",
+            "sourceColumn": "ending",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "device",
+            "dataType": "string",
+            "sourceColumn": "device",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lcp",
+            "dataType": "double",
+            "sourceColumn": "lcp",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "runs",
+            "dataType": "int64",
+            "sourceColumn": "runs",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lab_lcp",
+            "dataType": "double",
+            "sourceColumn": "lab_lcp",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "result",
+            "dataType": "string",
+            "sourceColumn": "result",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Matched pairs",
+            "expression": "COUNTROWS(diagnostics)",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "diagnostics",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Encoded = Text.Combine({\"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\"}),",
+                "    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.GZip),",
+                "    Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"id\", type text}, {\"site\", type text}, {\"ending\", type text}, {\"device\", type text}, {\"lcp\", type number}, {\"runs\", Int64.Type}, {\"lab_lcp\", type number}, {\"result\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,7 @@
 # Pulse · Digital experience analytics
+[![Live Dashboard](https://img.shields.io/badge/Explore_Live_Dashboard-08776E?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mpraveenkumar97.github.io/Pulse-Digital-Experience-Analytics/)
+[![Project Report](https://img.shields.io/badge/Project_Report-B7472A?style=for-the-badge&logo=readme&logoColor=white)](docs/Pulse-Report.pdf)
+[![Jupyter Notebook](https://img.shields.io/badge/Jupyter_Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](Pulse.ipynb)
 
 **If a support team could review ten homepages every four weeks, which ones should it choose?**
 

@@ -1,0 +1,22 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# Power BI local files
+**/.pbi/
+*.pbix
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
